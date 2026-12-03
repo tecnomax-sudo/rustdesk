@@ -50,7 +50,7 @@ env:
   # Motor do Flutter modificado pela RustDesk. O upstream só publica a tag móvel "main" (asset
   # id 210168939, enviado em 01/12/2024, 63.301.215 bytes). Travado pelo SHA256: se a RustDesk
   # trocar o arquivo, o build FALHA de propósito no passo "Replace engine". Como atualizar o
-  # hash: tecnomax/PLANO-ATUALIZACAO.md, seção "Motor do Flutter".
+  # hash: PLANO-ATUALIZACAO.md do repositório privado tecnomax-connect-docs, seção "Motor do Flutter".
   ENGINE_URL: "https://github.com/rustdesk/engine/releases/download/main/windows-x64-release.zip"
   ENGINE_SHA256: "ec8cabf36ee4ff24c8d98de25b00e70781eb03876265aee84d0fe554a110036e"
   TM_RENDEZVOUS_SERVER: ${{ vars.TM_RENDEZVOUS_SERVER }}
@@ -138,7 +138,7 @@ jobs:
           Invoke-WebRequest -Uri $env:ENGINE_URL -OutFile windows-x64-release.zip
           $hash = (Get-FileHash windows-x64-release.zip -Algorithm SHA256).Hash.ToLower()
           if ($hash -ne $env:ENGINE_SHA256) {
-            Write-Error "Motor do Flutter mudou no upstream: SHA256 $hash, esperado $env:ENGINE_SHA256. Ver tecnomax/PLANO-ATUALIZACAO.md (Motor do Flutter)."
+            Write-Error "Motor do Flutter mudou no upstream: SHA256 $hash, esperado $env:ENGINE_SHA256. Ver o PLANO-ATUALIZACAO.md interno (Motor do Flutter)."
             exit 1
           }
           Expand-Archive -Path windows-x64-release.zip -DestinationPath windows-x64-release
